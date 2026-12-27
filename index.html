@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Norman's store discount</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#161617);--ink:light-dark(#1b1b1d,#f2f2f3);--soft:light-dark(#5f5f66,#a9a9b0);--line:light-dark(#85858d,#75757d);--thin:light-dark(#dedee2,#37373b);--fill:light-dark(#f3f3f5,#262629);--bad:light-dark(#b3261e,#ff8f86);--good:light-dark(#17663a,#7fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:560px;margin:auto;padding:28px 20px 0}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}
+h2{font-size:19px;line-height:1.3;margin:34px 0 12px}
+p{margin:0 0 10px}
+label,.lab{display:block;font-weight:600;font-size:16px;margin-bottom:5px}
+.opt{font-weight:400;color:var(--soft)}
+.f{margin-bottom:16px}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:48px;display:block}
+textarea{resize:vertical}
+::placeholder{color:var(--soft);opacity:1}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[aria-invalid=true]{border:2px solid var(--bad);padding:9px 11px}
+.err,.hint{font-size:15px;margin:5px 0 0}.err{color:var(--bad);font-weight:500}.hint{color:var(--soft)}
+.err:empty,.hint:empty{display:none}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:48px;padding:10px 16px;cursor:pointer}
+.link{border:0;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;font-weight:500;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 152px;gap:14px}
+.step{display:flex;border:1px solid var(--line);border-radius:8px}
+.step button{border:0;width:48px;flex:none;padding:0;font-size:22px;line-height:1}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{flex:1;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.item+.item{border-top:1px solid var(--thin);padding-top:12px;margin-top:22px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--fill);border-radius:10px;padding:4px;margin-bottom:16px}
+.seg label{position:relative;margin:0}
+.seg input{position:absolute;inset:0;height:100%;min-height:0;opacity:0;cursor:pointer}
+.seg span{display:grid;place-items:center;text-align:center;min-height:44px;border-radius:7px;padding:4px 8px;border:1px solid transparent}
+.seg :checked+span{background:var(--bg);border-color:var(--line)}
+.seg input:not(:checked)+span{font-weight:400}
+.seg :focus-visible+span{outline:2px solid var(--ink);outline-offset:1px}
+dl{margin:0;font-variant-numeric:tabular-nums}
+dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}
+dd{margin:0;white-space:nowrap}dt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+dl .t dt{flex:1;flex-wrap:nowrap}dl select{flex:0 1 200px;min-height:44px;padding:6px 8px;font-size:16px}
+.tot{border-top:1px solid var(--thin);margin-top:6px;padding-top:6px;font-weight:700}
+details{border-top:1px solid var(--thin)}details:last-of-type{border-bottom:1px solid var(--thin)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:48px}
+details ul{margin:0 0 14px;padding-left:20px}details li{margin-bottom:5px}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:12px}.addr b{overflow-wrap:anywhere}
+.more{margin-top:34px}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--thin);margin:20px -20px 0;padding:12px 20px max(12px,env(safe-area-inset-bottom,0px))}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.sum{line-height:1.25}.sum b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.sum span{font-size:15px;color:var(--soft)}
+#copy{background:var(--ink);color:var(--bg);border-color:var(--ink);flex:none;padding:10px 22px}
+#msg{margin:8px 0 0;font-size:16px;font-weight:500;color:var(--good)}#msg:empty{display:none}#msg.no{color:var(--bad)}
+#out{margin-top:8px;font-size:16px;line-height:1.4}
+</style>
+</head>
+<body>
+<main>
+<form id="form" novalidate>
+<h1>Norman's store discount</h1>
+<p>17.5% off after tax, even on sale items, at Canadian Tire, Sport Chek, Mark's, Party City and Pro Hockey Life. A $100 item in Ontario comes to $93.22.</p>
+<p>Fill this in, copy it, and send it to me in a message. I'll order it on my card and you pay me back.</p>
+
+<h2>What do you want?</h2>
+<div id="items"></div>
+<button type="button" id="add" class="link">Add another item</button>
+<button type="button" id="undo" class="link" hidden style="margin-left:18px">Undo remove</button>
+
+<h2>How do you want to get it?</h2>
+<div class="seg"><label><input type="radio" name="way" id="way-pickup" value="pickup" checked><span>Pick up in store</span></label>
+<label><input type="radio" name="way" id="way-ship" value="ship"><span>Ship it, if possible</span></label></div>
+<div class="f" id="f-store"><label for="store">Which store?</label><input id="store" autocomplete="off" autocapitalize="words" enterkeyhint="next" placeholder="Sport Chek, Yonge and Eglinton"><p class="hint" id="storehint"></p><p class="err" id="store-e"></p></div>
+<div class="f" id="f-address" hidden><label for="address">Your address</label><textarea id="address" rows="2" autocomplete="street-address" placeholder="Street, city, postal code"></textarea><p class="err" id="address-e"></p>
+<p class="hint">Only some orders can be shipped, depending on the item and your address. It can cost extra.</p></div>
+
+<h2>Who's it for?</h2>
+<div class="f"><label for="name">Full name</label><input id="name" autocomplete="name" autocapitalize="words" enterkeyhint="next"><p class="err" id="name-e"></p></div>
+<div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" enterkeyhint="done"><p class="hint" id="emailhint">The store emails you here when it's ready.</p><p class="err" id="email-e"></p></div>
+
+<section id="est" hidden><h2>Estimate</h2>
+<dl><div><dt id="l-sub">Items</dt><dd id="sub"></dd></div>
+<div class="t"><dt><label for="prov" style="margin:0;font-weight:400">Tax</label><select id="prov"></select></dt><dd id="tax"></dd></div>
+<div><dt>17.5% off</dt><dd id="off"></dd></div>
+<div class="tot"><dt>You'd owe me</dt><dd id="owe"></dd></div></dl>
+<p class="hint">The exact amount depends on the final order total, including any shipping or pickup fee.</p></section>
+
+<div class="more">
+<details><summary>How pickup works</summary><ul>
+<li>Wait for the "Ready for Pick Up" email before you go.</li>
+<li>Bring the email with the pickup code, and photo ID in case they ask.</li>
+<li>Go soon. Sport Chek holds orders for 7 days, Mark's for 14, and Canadian Tire for 3 to 15 depending on the store. After that they're cancelled.</li></ul></details>
+<details><summary>How to pay me back</summary>
+<p>Once it's ordered, e-transfer me the final order total × 0.825.</p>
+<div class="addr"><b id="addr">normanbui@wealthsimple.me</b><button type="button" id="copyaddr" class="link">Copy</button></div></details>
+</div>
+<button type="button" id="clear" class="link" style="margin-top:8px">Clear form</button>
+
+<div class="bar"><div class="row"><div class="sum" id="sum" aria-live="polite"></div><button type="submit" id="copy">Copy request</button></div>
+<p id="msg" role="status"></p><textarea id="out" rows="6" readonly hidden aria-label="Your request"></textarea></div>
+</form>
+</main>
+
+<template id="tpl"><div class="item"><div class="top"><b class="n"></b><button type="button" class="link rm">Remove</button></div>
+<div class="f"><label>Link</label><input data-k="link" type="url" autocomplete="off" enterkeyhint="next" placeholder="Paste the item's page link"><p class="hint site"></p><p class="err"></p></div>
+<div class="f"><label>Size and colour <span class="opt">(if it has them)</span></label><input data-k="opts" autocomplete="off" enterkeyhint="next" placeholder="Medium, black"></div>
+<div class="two"><div class="f"><label>Price before tax</label><input data-k="price" inputmode="decimal" autocomplete="off" enterkeyhint="next" placeholder="49.99"><p class="err"></p></div>
+<div class="f"><span class="lab">How many</span><div class="step"><button type="button" class="less" aria-label="One less">−</button><output></output><button type="button" class="plus" aria-label="One more">+</button></div></div></div></div></template>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const SITES=["canadiantire.ca","sportchek.ca","marks.com","partycity.ca","prohockeylife.com"];
+// tax in thousandths of a percent, so all sums stay in whole numbers
+const PROV=[["Alberta",5000],["British Columbia",12000],["Manitoba",12000],["New Brunswick",15000],["Newfoundland and Labrador",15000],["Northwest Territories",5000],["Nova Scotia",14000],["Nunavut",5000],["Ontario",13000],["Prince Edward Island",15000],["Quebec",14975],["Saskatchewan",11000],["Yukon",5000]];
+const FIELDS=["address","store","prov","name","email"],KEY="discount-request-1";
+const blank=()=>({link:"",opts:"",price:"",qty:"1"});
+const fresh=()=>({way:"pickup",items:[blank()],address:"",store:"",prov:"Ontario",name:"",email:""});
+let S=fresh(),gone=null,before=null,seen=new Set();
+
+const cash=c=>"$"+(c/100).toLocaleString("en-CA",{minimumFractionDigits:2,maximumFractionDigits:2});
+const cents=t=>{t=t.replace(/[\s$]|CAD?/gi,"");if(/^\d+,\d{2}$/.test(t))t=t.replace(",",".");t=t.replace(/,/g,"");
+  return /^(\d+\.?\d{0,2}|\.\d{1,2})$/.test(t)?Math.round(parseFloat(t)*100):NaN};
+const rate=()=>PROV.find(p=>p[0]===S.prov)[1];
+// the 17.5% comes back rounded to the cent; the friend owes the rest
+const sums=()=>{const sub=used().reduce((a,i)=>a+(cents(i.price)>0?cents(i.price)*i.qty:0),0),tax=Math.round(sub*rate()/100000),total=sub+tax,off=Math.round(total*175/1000);return{sub,tax,total,off,owe:total-off}};
+const used=()=>{const u=S.items.filter(i=>i.link.trim()||i.price.trim()||i.opts.trim());return u.length?u:[S.items[0]]};
+const host=u=>{try{return new URL(/^https?:/i.test(u)?u:"https://"+u).hostname.replace(/^www\./,"")}catch(e){return""}};
+const site=u=>{const h=host(u.trim());return SITES.find(s=>h===s||h.endsWith("."+s))};
+
+// product name as spelled in the link itself, e.g. /pdp/puma-men-s-tee-0870391p.html; the page can't open the link
+const label=u=>{if(!site(u))return"";let p="";try{p=decodeURIComponent(new URL(/^https?:/i.test(u.trim())?u.trim():"https://"+u.trim()).pathname)}catch(e){return""}
+  const m=p.match(/\/(?:pdp|products)\/([^/]+)/i);if(!m)return"";
+  const w=m[1].replace(/(\.\d+)?\.html$/i,"").replace(/-?\d{6,}[a-z]?$/i,"").replace(/-s(?=-|$)/g,"'s").split("-").filter(Boolean);
+  return w.length<2?"":w.map(x=>x[0].toUpperCase()+x.slice(1)).join(" ").slice(0,120)};
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)}
+function adopt(d){const f=fresh();if(!d||typeof d!=="object")return f;
+  for(const k in f)if(k!=="items"&&typeof d[k]==="string")f[k]=d[k];
+  if(!PROV.some(p=>p[0]===f.prov))f.prov="Ontario";if(f.way!=="ship")f.way="pickup";
+  if(Array.isArray(d.items)&&d.items.length)f.items=d.items.map(i=>{const b=blank();for(const k in b)if(typeof i?.[k]==="string")b[k]=i[k];
+    if(!b.opts)b.opts=[i?.size,i?.colour].filter(Boolean).join(", ");b.qty=String(Math.min(99,Math.max(1,parseInt(b.qty)||1)));return b});
+  return f}
+
+// one message per field, by element id; "" means fine
+function problems(){const p={};
+  used().forEach(it=>{const n="item"+S.items.indexOf(it);
+    p[n+"-link"]=!it.link.trim()?"Paste the link to the item":!host(it.link.trim()).includes(".")?"That doesn't look like a link":"";
+    p[n+"-price"]=!it.price.trim()?"Add the price":!(cents(it.price)>0)?"Use a price like 49.99":""});
+  if(S.way==="ship")p.address=S.address.trim()?"":"Add your address";else p.store=S.store.trim()?"":"Choose a pickup store";
+  p.name=S.name.trim()?"":"Add your name";
+  p.email=!S.email.trim()?"Add your email":/^\S+@\S+\.\S+$/.test(S.email.trim())?"":"Check your email address";
+  return p}
+
+function text(){const m=sums(),L=["Hi Norman, can you order this with your discount?",""];
+  used().forEach(i=>{if(label(i.link))L.push(label(i.link));L.push(i.link.trim(),[i.opts.trim(),"Quantity "+i.qty,cash(cents(i.price))+(i.qty>1?" each":"")].filter(Boolean).join(", "),"")});
+  L.push(S.way==="ship"?"Ship to, if possible: "+S.address.trim().replace(/\s*\n\s*/g,", "):"Pick up at: "+S.store.trim(),
+    "Name: "+S.name.trim(),"Email: "+S.email.trim(),"","Estimate with "+S.prov+" tax: "+cash(m.total)+". I'd owe you "+cash(m.owe)+".");
+  return L.join("\n")}
+
+function drawItems(){const box=$("items");box.textContent="";
+  S.items.forEach((it,i)=>{const el=$("tpl").content.cloneNode(true).firstElementChild,q=s=>el.querySelector(s);
+    q(".top").hidden=S.items.length<2;q(".n").textContent="Item "+(i+1);q(".rm").setAttribute("aria-label","Remove item "+(i+1));
+    q(".rm").onclick=()=>{gone={it:S.items.splice(i,1)[0],i};seen=new Set([...seen].filter(x=>!x.startsWith("item")));drawItems();paint();$("undo").hidden=false;$("undo").focus()};
+    el.querySelectorAll("[data-k]").forEach(f=>{const k=f.dataset.k;f.id="item"+i+"-"+k;f.previousElementSibling.htmlFor=f.id;f.value=it[k];
+      const e=f.parentElement.querySelector(".err");if(e)e.id=f.id+"-e";
+      f.oninput=()=>{if(k==="link"){const m=f.value.match(/https?:\/\/\S+/i);if(m&&m[0]!==f.value)f.value=m[0]}it[k]=f.value;paint()}});
+    q(".site").id="item"+i+"-site";
+    const out=q("output"),turn=d=>{it.qty=String(Math.min(99,Math.max(1,+it.qty+d)));show();paint()},show=()=>{out.textContent=it.qty;q(".less").disabled=it.qty==="1"};
+    q(".less").onclick=()=>turn(-1);q(".plus").onclick=()=>turn(1);show();
+    box.append(el)})}
+function fill(){FIELDS.forEach(k=>$(k).value=S[k]);$("way-"+S.way).checked=true;drawItems()}
+
+function errors(){const p=problems();document.querySelectorAll(".err").forEach(e=>{const id=e.id.slice(0,-2),t=seen.has(id)&&p[id]||"",f=$(id);
+  e.textContent=t;if(t){f.setAttribute("aria-invalid","true");f.setAttribute("aria-describedby",e.id)}else{f.removeAttribute("aria-invalid");f.removeAttribute("aria-describedby")}});
+  return Object.keys(p).filter(k=>p[k])}
+function rest(){$("copy").textContent="Copy request";$("msg").textContent="";$("out").hidden=true}
+
+function paint(){const m=sums(),ship=S.way==="ship";
+  $("f-store").hidden=ship;$("f-address").hidden=!ship;
+  $("emailhint").textContent=ship?"Shipping updates go here.":"The store emails you here when it's ready.";
+  S.items.forEach((it,i)=>{const h=host(it.link.trim());$("item"+i+"-site").textContent=h.includes(".")&&!site(it.link)?"My discount might not work on "+h+".":label(it.link)});
+  const from=new Set(used().map(i=>site(i.link)).filter(Boolean));
+  $("storehint").textContent=from.size>1?"Your items are from different stores, so list a pickup spot for each.":"";
+  $("est").hidden=!m.sub;$("sub").textContent=cash(m.sub);$("tax").textContent=cash(m.tax);$("off").textContent="−"+cash(m.off);$("owe").textContent=cash(m.owe);
+  const s=$("sum"),a=document.createElement(m.sub?"b":"span"),b=document.createElement("span");s.textContent="";
+  a.textContent=m.sub?cash(m.owe):"Add a price to see what you'd owe";s.append(a);if(m.sub){b.textContent="You'd owe me, about";s.prepend(b)}
+  errors();rest();save()}
+
+async function put(t,area){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=area||document.createElement("textarea");if(!area){a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.append(a)}
+  a.focus({preventScroll:true});a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}if(!area)a.remove();return ok}
+
+$("form").onsubmit=async e=>{e.preventDefault();rest();Object.keys(problems()).forEach(k=>seen.add(k));const bad=errors();
+  if(bad.length){$("msg").className="no";$("msg").textContent=bad.length>1?bad.length+" things still needed":"1 thing still needed";
+    $(bad[0]).focus({preventScroll:true});$(bad[0]).scrollIntoView({block:"center"});return}
+  const o=$("out");o.value=text();let ok=await put(o.value);
+  if(!ok){o.hidden=false;ok=await put(o.value,o);o.hidden=ok}
+  $("copy").textContent=ok?"Copied":"Try again";$("msg").className=ok?"":"no";
+  $("msg").textContent=ok?"Now paste it in a message to me. I can't see it until you do.":"Copying is blocked here. Select this text, copy it, and send it to me."};
+// Enter moves to the next field instead of copying half a form
+$("form").addEventListener("keydown",e=>{if(e.key!=="Enter"||e.target.tagName!=="INPUT")return;e.preventDefault();
+  const f=[...$("form").querySelectorAll("input:not([type=radio]),textarea:not([readonly])")].filter(x=>x.offsetParent),n=f[f.indexOf(e.target)+1];n?n.focus():e.target.blur()});
+// check a field once they've typed in it and moved on
+$("form").addEventListener("focusout",e=>{if(e.target.value?.trim()&&$(e.target.id+"-e")){seen.add(e.target.id);errors()}});
+$("form").addEventListener("input",()=>{$("undo").hidden=true;if(before){before=null;$("clear").textContent="Clear form"}});
+
+$("copyaddr").onclick=async()=>{const b=$("copyaddr");b.textContent=await put($("addr").textContent)?"Copied":"Select it to copy";setTimeout(()=>b.textContent="Copy",2500)};
+$("add").onclick=()=>{$("undo").hidden=true;S.items.push(blank());drawItems();paint();$("item"+(S.items.length-1)+"-link").focus()};
+$("undo").onclick=()=>{$("undo").hidden=true;if(!gone)return;const i=gone.i;S.items.splice(i,0,gone.it);gone=null;drawItems();paint();$("item"+i+"-link").focus()};
+$("clear").onclick=()=>{if(before){S=before;before=null}else{before=S;S=fresh()}gone=null;seen.clear();$("undo").hidden=true;fill();paint();$("clear").textContent=before?"Undo clear":"Clear form"};
+FIELDS.forEach(k=>$(k).addEventListener("input",()=>{S[k]=$(k).value;paint()}));
+document.querySelectorAll("[name=way]").forEach(r=>r.onchange=()=>{S.way=r.value;paint()});
+PROV.forEach(p=>$("prov").add(new Option(p[0]+" "+p[1]/1000+"%",p[0])));
+
+function start(d){let k=null;try{k=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=adopt(d&&d.items?d:k);fill();paint()}
+const hot=window.claude?.hot;if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body></html>
