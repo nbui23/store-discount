@@ -137,7 +137,7 @@ const label=u=>{if(!site(u))return"";let p="";try{p=decodeURIComponent(new URL(/
   const w=m[1].replace(/(\.\d+)?\.html$/i,"").replace(/-?\d{6,}[a-z]?$/i,"").replace(/-s(?=-|$)/g,"'s").split("-").filter(Boolean);
   return w.length<2?"":w.map(x=>x[0].toUpperCase()+x.slice(1)).join(" ").slice(0,120)};
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}window.claude?.hot?.snapshot?.(()=>S)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function adopt(d){const f=fresh();if(!d||typeof d!=="object")return f;
   for(const k in f)if(k!=="items"&&typeof d[k]==="string")f[k]=d[k];
   if(!PROV.some(p=>p[0]===f.prov))f.prov="Ontario";if(f.way!=="ship")f.way="pickup";
@@ -216,8 +216,8 @@ FIELDS.forEach(k=>$(k).addEventListener("input",()=>{S[k]=$(k).value;paint()}));
 document.querySelectorAll("[name=way]").forEach(r=>r.onchange=()=>{S.way=r.value;paint()});
 PROV.forEach(p=>$("prov").add(new Option(p[0]+" "+p[1]/1000+"%",p[0])));
 
-function start(d){let k=null;try{k=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=adopt(d&&d.items?d:k);fill();paint()}
-const hot=window.claude?.hot;if(hot?.ready)hot.ready(start);else start(hot?.data);
+function start(){let k=null;try{k=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=adopt(k);fill();paint()}
+start();
 }
 </script>
 </body></html>
